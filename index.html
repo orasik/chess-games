@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <meta name="theme-color" content="#262421" />
+        <title>Chess — Training Games</title>
+        <meta
+            name="description"
+            content="A collection of bite-sized chess training games to sharpen your board vision and skills."
+        />
+        <style>
+            :root {
+                --bg: #262421;
+                --panel: #312e2b;
+                --panel-2: #3a3633;
+                --text: #f4f4f2;
+                --muted: #b6b2ad;
+                --accent: #81b64c;
+                --accent-dark: #5d8a37;
+                --light-sq: #ebecd0;
+                --dark-sq: #739552;
+                --border: #45413c;
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            html,
+            body {
+                height: 100%;
+            }
+            body {
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                    Helvetica, Arial, sans-serif;
+                background: radial-gradient(circle at top, #2f2c29, var(--bg));
+                color: var(--text);
+                min-height: 100%;
+                padding: clamp(1rem, 4vw, 3rem);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            header {
+                text-align: center;
+                margin-bottom: clamp(1.5rem, 5vw, 3rem);
+                max-width: 640px;
+            }
+            .logo {
+                font-size: clamp(2rem, 7vw, 3.2rem);
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                line-height: 1.05;
+            }
+            .logo span {
+                color: var(--accent);
+            }
+            .tagline {
+                color: var(--muted);
+                margin-top: 0.6rem;
+                font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            }
+            .games {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 1.25rem;
+                width: 100%;
+                max-width: 880px;
+            }
+            .card {
+                background: var(--panel);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                padding: 1.4rem;
+                text-decoration: none;
+                color: inherit;
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+                transition:
+                    transform 0.15s ease,
+                    border-color 0.15s ease,
+                    background 0.15s ease;
+            }
+            .card.playable:hover {
+                transform: translateY(-4px);
+                border-color: var(--accent);
+                background: var(--panel-2);
+            }
+            .card.soon {
+                opacity: 0.55;
+                cursor: default;
+            }
+            .mini-board {
+                width: 72px;
+                height: 72px;
+                border-radius: 8px;
+                overflow: hidden;
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-rows: repeat(4, 1fr);
+                flex-shrink: 0;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            }
+            .mini-board i {
+                display: block;
+            }
+            .mini-board i.l {
+                background: var(--light-sq);
+            }
+            .mini-board i.d {
+                background: var(--dark-sq);
+            }
+            .card h2 {
+                font-size: 1.25rem;
+            }
+            .card p {
+                color: var(--muted);
+                font-size: 0.92rem;
+                line-height: 1.45;
+            }
+            .badge {
+                align-self: flex-start;
+                font-size: 0.72rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                padding: 0.25rem 0.55rem;
+                border-radius: 999px;
+            }
+            .badge.play {
+                background: var(--accent);
+                color: #1c2415;
+            }
+            .badge.wip {
+                background: #4a4641;
+                color: var(--muted);
+            }
+            footer {
+                margin-top: auto;
+                padding-top: 2.5rem;
+                color: var(--muted);
+                font-size: 0.82rem;
+                text-align: center;
+            }
+            footer a {
+                color: var(--accent);
+                text-decoration: none;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="logo">Chess</div>
+            <p class="tagline">
+                Tiny games to sharpen your chess vision — one minute at a time.
+            </p>
+        </header>
+
+        <main class="games">
+            <a class="card playable" href="games/square-vision/index.html">
+                <div class="mini-board" aria-hidden="true">
+                    <i class="l"></i><i class="d"></i><i class="l"></i
+                    ><i class="d"></i> <i class="d"></i><i class="l"></i
+                    ><i class="d"></i><i class="l"></i> <i class="l"></i
+                    ><i class="d"></i><i class="l"></i><i class="d"></i>
+                    <i class="d"></i><i class="l"></i><i class="d"></i
+                    ><i class="l"></i>
+                </div>
+                <span class="badge play">Play now</span>
+                <h2>Square Vision</h2>
+                <p>
+                    You're given a square name like <strong>e4</strong>. Click
+                    it on the board before the clock runs out. Beat your own
+                    score.
+                </p>
+            </a>
+
+            <div class="card soon">
+                <div class="mini-board" aria-hidden="true">
+                    <i class="l"></i><i class="d"></i><i class="l"></i
+                    ><i class="d"></i> <i class="d"></i><i class="l"></i
+                    ><i class="d"></i><i class="l"></i> <i class="l"></i
+                    ><i class="d"></i><i class="l"></i><i class="d"></i>
+                    <i class="d"></i><i class="l"></i><i class="d"></i
+                    ><i class="l"></i>
+                </div>
+                <span class="badge wip">Coming soon</span>
+                <h2>Name the Square</h2>
+                <p>
+                    The reverse drill — a square lights up and you type or pick
+                    its name.
+                </p>
+            </div>
+
+            <div class="card soon">
+                <div class="mini-board" aria-hidden="true">
+                    <i class="l"></i><i class="d"></i><i class="l"></i
+                    ><i class="d"></i> <i class="d"></i><i class="l"></i
+                    ><i class="d"></i><i class="l"></i> <i class="l"></i
+                    ><i class="d"></i><i class="l"></i><i class="d"></i>
+                    <i class="d"></i><i class="l"></i><i class="d"></i
+                    ><i class="l"></i>
+                </div>
+                <span class="badge wip">Coming soon</span>
+                <h2>Knight Moves</h2>
+                <p>
+                    Spot every square a knight can jump to. Train those tricky
+                    L-shapes.
+                </p>
+            </div>
+        </main>
+
+        <footer>
+            Works offline, no sign-up. Your progress stays on this device.
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#262421" />
+  <title>Square Vision — Chess for Faye</title>
+  <meta name="description" content="Train your chess board vision: find named squares against the clock." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="back" href="../../index.html" aria-label="Back to games">&larr;</a>
+      <h1>Square Vision</h1>
+      <button id="settingsBtn" class="icon-btn" aria-label="Settings" title="Settings">&#9881;</button>
+    </header>
+
+    <!-- Settings panel -->
+    <div id="settings" class="settings hidden">
+      <label class="toggle">
+        <input type="checkbox" id="optCoords" />
+        <span>Show coordinates</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="optFlip" />
+        <span>Play as Black (flip board)</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="optSound" checked />
+        <span>Sound</span>
+      </label>
+      <button id="resetStats" class="text-btn">Reset all progress</button>
+    </div>
+
+    <!-- Live scoreboard -->
+    <div class="hud">
+      <div class="stat time"><span class="label">Time</span><span id="time" class="value">60</span></div>
+      <div class="stat target-wrap">
+        <span class="label">Find</span>
+        <span id="target" class="value target">—</span>
+      </div>
+      <div class="stat correct"><span class="label">Right</span><span id="correct" class="value">0</span></div>
+      <div class="stat wrong"><span class="label">Wrong</span><span id="wrong" class="value">0</span></div>
+    </div>
+
+    <!-- Board -->
+    <div class="board-wrap">
+      <div class="board-grid">
+        <div id="ranks" class="ranks" aria-hidden="true"></div>
+        <div id="board" class="board" aria-label="Chess board"></div>
+        <div id="files" class="files" aria-hidden="true"></div>
+      </div>
+
+      <!-- Start overlay -->
+      <div id="startOverlay" class="overlay">
+        <div class="overlay-card">
+          <h2>Ready?</h2>
+          <p>You'll get a square name like <strong>e4</strong>. Tap it on the board as fast as you can. You have <strong>60 seconds</strong>.</p>
+          <button id="startBtn" class="primary-btn">Start</button>
+          <p id="bestLine" class="best-line"></p>
+        </div>
+      </div>
+
+      <!-- Results overlay -->
+      <div id="resultOverlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h2 id="resultTitle">Time's up!</h2>
+          <div class="result-grid">
+            <div><span id="rCorrect" class="big green">0</span><small>correct</small></div>
+            <div><span id="rWrong" class="big red">0</span><small>wrong</small></div>
+            <div><span id="rAcc" class="big">0%</span><small>accuracy</small></div>
+          </div>
+          <p id="compareLine" class="compare-line"></p>
+          <div class="history">
+            <div class="history-head">
+              <span>Recent games</span>
+              <span id="bestBadge" class="best-badge"></span>
+            </div>
+            <div id="chart" class="chart"></div>
+          </div>
+          <button id="againBtn" class="primary-btn">Play again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
