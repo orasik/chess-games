@@ -12,6 +12,11 @@
   --green: #81b64c;
   --red: #e0594f;
   --reveal: #f2c94c;
+  /* Board sizing — refined by JS to fill the available space. */
+  --board: min(92vw, 66vh);
+  --gutter: 1.4rem;
+  --col: min(92vw, 66vh);
+  --coord-size: 0.8rem;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,14 +32,23 @@ body {
 }
 
 .app {
-  max-width: 560px;
+  width: 100%;
   margin: 0 auto;
-  padding: clamp(0.6rem, 2.5vw, 1.2rem);
-  padding-top: max(0.6rem, env(safe-area-inset-top));
+  padding: clamp(0.5rem, 2.2vw, 1.1rem);
+  padding-top: max(0.5rem, env(safe-area-inset-top));
   display: flex;
   flex-direction: column;
-  min-height: 100%;
-  gap: clamp(0.6rem, 2vw, 1rem);
+  align-items: center;
+  min-height: 100dvh;
+  gap: clamp(0.45rem, 1.6vh, 0.9rem);
+}
+/* Header, HUD and board all share the board's width so they line up. */
+.topbar,
+.settings,
+.hud,
+.board-wrap {
+  width: var(--col);
+  max-width: 100%;
 }
 
 /* Top bar */
@@ -128,28 +142,25 @@ body {
 }
 .stat.time .value.low { color: var(--red); }
 
-/* Board */
+/* Board — square size driven by --board (set by JS so it fills the screen).
+   [ranks] sits left of the board, [files] below it; both collapse to 0 when off. */
 .board-wrap {
   position: relative;
-  /* Never taller than the viewport allows (handles landscape phones). */
-  width: min(100%, 64vh);
   margin: 0 auto;
 }
 .board-grid {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr); /* [ranks] [board] */
-  grid-template-rows: auto auto;             /* [board] [files] */
+  grid-template-columns: var(--gutter) var(--board);
+  grid-template-rows: var(--board) var(--gutter);
 }
 .ranks {
   grid-area: 1 / 1;
   display: none;
   flex-direction: column;
-  width: clamp(1.1rem, 4.5vw, 1.7rem);
 }
 .files {
   grid-area: 2 / 2;
   display: none;
-  height: clamp(1.1rem, 4.5vw, 1.7rem);
 }
 body.show-coords .ranks { display: flex; }
 body.show-coords .files { display: flex; }
@@ -160,12 +171,13 @@ body.show-coords .files { display: flex; }
   justify-content: center;
   color: var(--muted);
   font-weight: 700;
-  font-size: clamp(0.62rem, 2.6vw, 0.95rem);
+  font-size: var(--coord-size);
   text-transform: uppercase;
 }
 .board {
   grid-area: 1 / 2;
-  aspect-ratio: 1 / 1;
+  width: var(--board);
+  height: var(--board);
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   grid-template-rows: repeat(8, 1fr);
@@ -310,9 +322,4 @@ body.show-coords .files { display: flex; }
 
 @media (max-width: 360px) {
   .stat .label { font-size: 0.6rem; }
-}
-
-/* Taller screens: cap board so HUD + board fit without scroll */
-@media (min-height: 720px) {
-  .app { justify-content: flex-start; }
 }

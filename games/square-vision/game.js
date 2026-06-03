@@ -11,6 +11,8 @@
   const MAX_HISTORY = 50;
 
   // --- DOM refs ---------------------------------------------------------
+  const appEl = document.querySelector(".app");
+  const boardWrap = document.querySelector(".board-wrap");
   const boardEl = document.getElementById("board");
   const ranksEl = document.getElementById("ranks");
   const filesEl = document.getElementById("files");
@@ -141,6 +143,26 @@
       d.textContent = file;
       filesEl.appendChild(d);
     }
+  }
+
+  // Size the board to fill the available space (limited by width or height,
+  // whichever is smaller) so it never leaves big empty margins on tablets.
+  function sizeBoard() {
+    const cs = getComputedStyle(appEl);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padBottom = parseFloat(cs.paddingBottom) || 0;
+    const top = boardWrap.getBoundingClientRect().top; // space taken by header + HUD above
+    const availW = window.innerWidth - padX;
+    const availH = window.innerHeight - top - padBottom;
+    const base = Math.min(availW, Math.max(availH, 0));
+    const gutter = state.showCoords ? Math.round(Math.min(30, Math.max(15, base * 0.05))) : 0;
+    let board = Math.min(availW - gutter, availH - gutter);
+    board = Math.floor(Math.max(160, Math.min(board, 960)));
+    const root = document.documentElement.style;
+    root.setProperty("--board", board + "px");
+    root.setProperty("--gutter", gutter + "px");
+    root.setProperty("--col", board + gutter + "px");
+    root.setProperty("--coord-size", Math.max(10, Math.round(gutter * 0.62)) + "px");
   }
 
   function squareEl(name) {
@@ -415,17 +437,22 @@
   startBtn.addEventListener("click", startGame);
   againBtn.addEventListener("click", startGame);
 
-  settingsBtn.addEventListener("click", () => settingsPanel.classList.toggle("hidden"));
+  settingsBtn.addEventListener("click", () => {
+    settingsPanel.classList.toggle("hidden");
+    sizeBoard(); // opening/closing the panel changes available height
+  });
 
   optCoords.addEventListener("change", () => {
     state.showCoords = optCoords.checked;
     document.body.classList.toggle("show-coords", state.showCoords);
+    sizeBoard(); // gutters appear/disappear
     savePrefs();
   });
 
   optFlip.addEventListener("change", () => {
     state.flipped = optFlip.checked;
     buildBoard();
+    sizeBoard();
     savePrefs();
   });
 
@@ -450,4 +477,13 @@
   initPrefs();
   buildBoard();
   renderBestLine();
+  sizeBoard();
+  // Re-fit whenever the viewport changes.
+  let resizeRaf = null;
+  function onResize() {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(sizeBoard);
+  }
+  window.addEventListener("resize", onResize);
+  window.addEventListener("orientationchange", onResize);
 })();
